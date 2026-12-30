@@ -1,0 +1,29 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.whatup.app"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.whatup.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // Clé fixe : chaque nouvelle APK s'installe par-dessus la précédente.
+    signingConfigs {
+        whatup {
+            storeFile file("whatup.keystore")
+            storePassword "whatup-android"
+            keyAlias "whatup"
+            keyPassword "whatup-android"
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.whatup } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
